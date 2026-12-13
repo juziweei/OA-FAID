@@ -1,0 +1,46 @@
+{
+  "clips": [
+    {
+      "id": "clip1_happy",
+      "title": "开心畅谈",
+      "desc": "受试者 02 · 动态开心讲话流",
+      "video_url": "static/videos/clip1_happy.mp4",
+      "poster_url": "static/videos/clip1_happy_poster.webp",
+      "frames": 56,
+      "fps": 15.0,
+      "reid_frame_rate": 0.0,
+      "mean_source_cosine": 0.0446,
+      "inter_frame_id_stability": 0.9751,
+      "emotion_trajectory_corr": 0.966,
+      "size_kb": 201.0
+    },
+    {
+      "id": "clip2_angry",
+      "title": "愤怒斥责",
+      "desc": "受试者 04 · 路怒皱眉张口流",
+      "video_url": "static/videos/clip2_angry.mp4",
+      "poster_url": "static/videos/clip2_angry_poster.webp",
+      "frames": 57,
+      "fps": 15.0,
+      "reid_frame_rate": 0.0,
+      "mean_source_cosine": 0.0331,
+      "inter_frame_id_stability": 0.9572,
+      "emotion_trajectory_corr": 0.4022,
+      "size_kb": 281.3
+    },
+    {
+      "id": "clip3_surprise",
+      "title": "突发惊讶",
+      "desc": "受试者 06 · 挑眉瞪眼讲话流",
+      "video_url": "static/videos/clip3_surprise.mp4",
+      "poster_url": "static/videos/clip3_surprise_poster.webp",
+      "frames": 48,
+      "fps": 15.0,
+      "reid_frame_rate": 0.0,
+      "mean_source_cosine": 0.0862,
+      "inter_frame_id_stability": 0.9721,
+      "emotion_trajectory_corr": 0.5413,
+      "size_kb": 177.9
+    }
+  ]
+}

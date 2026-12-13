@@ -40,6 +40,7 @@
     <nav class="nav" id="topNav">
       <a href="#gallery">定性对比</a>
       <a href="#interactive" class="on">交互演示</a>
+      <a href="#video">视频流验证</a>
       <a href="#overview">项目概览</a>
       <a href="#method">方法架构</a>
       <a href="#results">实验结果</a>
@@ -282,8 +283,52 @@
   </div>
 </section>
 
+<!-- ======================= Continuous Video Stream Showcase ======================= -->
+<section class="sec" id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-bolt"/></svg>Temporal Consistency</span>
+      <h2>车载连续视频流时序稳定性验证</h2>
+      <p class="lead">针对连续视频逐帧匿名化易出现身份跳变与明暗闪烁的问题，系统在会话首帧锁定正交虚拟身份向量，结合关键点速度自适应滤波与光照时序平滑，在全程阻断原身份认回的同时保持唇形、眨眼与动态情绪曲线同步。</p>
+    </div>
+
+    <div class="card vid-card">
+      <div class="vid-top">
+        <div class="stage-title-blk">
+          <b id="vidTitle">受试者 02 · 动态开心讲话流</b>
+          <span>左为原始视频流，中为高斯模糊基线，右为时序锁定匿名视频流</span>
+        </div>
+        <div class="vid-tabs">
+          <button class="vid-tab active" onclick="selectVideoClip(0, this)">开心畅谈</button>
+          <button class="vid-tab" onclick="selectVideoClip(1, this)">愤怒斥责</button>
+          <button class="vid-tab" onclick="selectVideoClip(2, this)">突发惊讶</button>
+        </div>
+      </div>
+
+      <div class="vid-frame">
+        <video id="showcaseVideo" src="static/videos/clip1_happy.mp4" poster="static/videos/clip1_happy_poster.webp" autoplay loop muted playsinline controls preload="metadata"></video>
+      </div>
+
+      <div class="vid-stats">
+        <div class="v-stat">
+          <span>全序列源身份认回帧率</span>
+          <b id="vStatReid">0.0%</b>
+        </div>
+        <div class="v-stat">
+          <span>原图与匿名图平均特征余弦</span>
+          <b id="vStatCos">+0.045</b>
+        </div>
+        <div class="v-stat">
+          <span>相邻帧虚拟身份稳定度</span>
+          <b id="vStatStab">0.975</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= Overview ======================= -->
-<section class="sec" id="overview">
+<section class="sec alt" id="overview">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><svg class="ic"><use href="#i-paper"/></svg>Overview</span>
@@ -317,7 +362,7 @@
 </section>
 
 <!-- ======================= Method & Figures ======================= -->
-<section class="sec alt" id="method">
+<section class="sec" id="method">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><svg class="ic"><use href="#i-flow"/></svg>Method &amp; Architecture</span>
@@ -376,7 +421,7 @@
 </section>
 
 <!-- ======================= Quantitative Results ======================= -->
-<section class="sec" id="results">
+<section class="sec alt" id="results">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><svg class="ic"><use href="#i-podium"/></svg>Experimental Results</span>
@@ -510,14 +555,31 @@
       </div>
       <div class="card ins">
         <div class="badge"><svg class="ic"><use href="#i-globe"/></svg></div>
-        <div><b>跨数据集直接迁移表现</b><span>固定同一套模型参数直接测试 Pins 未见换照集与 CelebA-HQ 千人底库，人脸检出率保持 100%，七类表情一致率维持在 90.8%–93.3%。</span></div>
+        <div><b>全量 2,626 张留出集无偏复核</b><span>在模块一锁定的全部 2,626 张测试图像上，原图有效识别率达 98.76%，本方案匿名认回率低至 0.85%，SFace 盲测认回率 0.61%，五点对齐 FER+ 一致率达 92.60%。</span></div>
       </div>
     </div>
+
+    <h3 class="h3"><svg class="ic"><use href="#i-layers"/></svg>全量 2,626 张测试集表情转移混淆矩阵与边界退化分析</h3>
+    <p class="h3-lead">为避免小样本抽样偏差，进一步在模块一全部 2,626 张锁定留出测试图上统计七类表情行归一化转移矩阵，并归纳三类典型物理边界退化情形。</p>
+
+    <figure class="fig">
+      <a class="zoom-trigger" href="static/figures/fig3_confusion_matrix_2626.webp" onclick="openLightbox(event, this.href)">
+        <img src="static/figures/fig3_confusion_matrix_2626.webp" alt="7x7 Expression Transition Confusion Matrix on N=2626" loading="lazy">
+      </a>
+      <figcaption><b>图 3 · 全量 2,626 张测试集上的七类表情转移混淆矩阵</b>。对比左图第一阶段无三维重演与中图完整两阶段方案可见，开心、愤怒、悲伤、惊讶与恐惧全部有效类别的对角线保持率均取得一致提升；右图在双流七类校准模型下总体一致率达 89.1%，非对角线误差主要集中于向中性脸的温和收敛。</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <a class="zoom-trigger" href="static/figures/fig4_boundary_cases_2626.webp" onclick="openLightbox(event, this.href)">
+        <img src="static/figures/fig4_boundary_cases_2626.webp" alt="Boundary and Failure Cases Analysis" loading="lazy">
+      </a>
+      <figcaption><b>图 4 · 全量测试中暴露的三类典型边界退化案例</b>。其一为微张口与挑眉动作处于恐惧和惊讶共享决策边界时的邻近类别翻转；其二为大角度侧脸工况下侧向镜腿与发际轮廓超出内脸语义掩码造成的局部配饰残留；其三为强逆光极低照度叠加浓密胡须时对局部皮肤色彩统计的轻微干扰。</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ======================= Team & Citation ======================= -->
-<section class="sec alt" id="team">
+<section class="sec" id="team">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><svg class="ic"><use href="#i-users"/></svg>Team &amp; Contributions</span>
@@ -769,6 +831,26 @@ function initSplitDrag() {
   setR(0.5);
 }
 
+const videoClips = [
+  {title: "受试者 02 · 动态开心讲话流", src: "static/videos/clip1_happy.mp4", poster: "static/videos/clip1_happy_poster.webp", reid: "0.0%", cos: "+0.045", stab: "0.975"},
+  {title: "受试者 04 · 路怒皱眉张口流", src: "static/videos/clip2_angry.mp4", poster: "static/videos/clip2_angry_poster.webp", reid: "0.0%", cos: "+0.033", stab: "0.957"},
+  {title: "受试者 06 · 挑眉瞪眼讲话流", src: "static/videos/clip3_surprise.mp4", poster: "static/videos/clip3_surprise_poster.webp", reid: "0.0%", cos: "+0.086", stab: "0.972"}
+];
+
+function selectVideoClip(idx, btn) {
+  const vc = videoClips[idx];
+  if (!vc) return;
+  document.querySelectorAll('.vid-tab').forEach(b => b.classList.toggle('active', b === btn));
+  document.getElementById('vidTitle').textContent = vc.title;
+  document.getElementById('vStatReid').textContent = vc.reid;
+  document.getElementById('vStatCos').textContent = vc.cos;
+  document.getElementById('vStatStab').textContent = vc.stab;
+  const v = document.getElementById('showcaseVideo');
+  v.poster = vc.poster;
+  v.src = vc.src;
+  v.play().catch(() => {});
+}
+
 function openLightbox(e, url) {
   e.preventDefault();
   document.getElementById('lightboxImg').src = url;
@@ -841,7 +923,7 @@ async function boot() {
   }
 
   // Scroll Spy on Top Nav
-  const secs = ['gallery', 'interactive', 'overview', 'method', 'results', 'team'];
+  const secs = ['gallery', 'interactive', 'video', 'overview', 'method', 'results', 'team'];
   const navLinks = Array.from(document.querySelectorAll('#topNav a'));
   window.addEventListener('scroll', () => {
     let cur = 'interactive';
