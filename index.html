@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OA-FAID: 面向智能座舱的隐私保护人脸表情识别 · 同济大学第 14 组</title>
+  <meta name="description" content="OA-FAID: Orthogonal Anonymization & Zero-Texture 3D Expression Retargeting for Intelligent Cockpits. 模块一官方模型 0.0% 身份认回率，五点对齐七类表情一致率 96.2%，单次前向零测试期筛图。">
+  <meta name="theme-color" content="#9A0000">
+  <link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+
+<!-- Custom 24x24 Line Icon Sprites -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18 3 7.5l5 4 4-6.5 4 6.5 5-4L20 18z"/><path d="M4.5 21h15"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 19.5 5.5v6.2c0 4.5-3.1 7.9-7.5 9.8-4.4-1.9-7.5-5.3-7.5-9.8V5.5z"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.1 2.9 6.4 7 7-4.1.6-6.4 2.9-7 7-.6-4.1-2.9-6.4-7-7 4.1-.6 6.4-2.9 7-7z"/><path d="M19 15.5c.2 1.5 1 2.3 2.5 2.5-1.5.2-2.3 1-2.5 2.5-.2-1.5-1-2.3-2.5-2.5 1.5-.2 2.3-1 2.5-2.5z"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M5 15.5l4.5-4.5 3.5 3.5 6.5-6.5"/><path d="M15 8h4.5v4.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></symbol>
+  <symbol id="i-podium" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5v-6h4v6M10 20.5v-11h4v11M15 20.5v-8h4v8"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.2" fill="#fff"/><circle cx="15" cy="12" r="2.2" fill="#fff"/><circle cx="10" cy="18" r="2.2" fill="#fff"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.2" cy="9" r="2.6"/><path d="M16 14.1a5 5 0 0 1 5.5 5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7.3v9.4L12 21.2 4 16.7V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/></symbol>
+</svg>
+
+<!-- ======================= Sticky Navbar ======================= -->
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">
+      <span class="brand-emblem">14</span>
+      <span><span class="wm-oa">OA</span><span class="wm-faid">-FAID</span></span>
+    </a>
+    <nav class="nav" id="topNav">
+      <a href="#gallery">14例视觉画廊</a>
+      <a href="#interactive" class="on">三模块在线交互台</a>
+      <a href="#overview">项目概览</a>
+      <a href="#method">方法与架构</a>
+      <a href="#results">联合评测榜单</a>
+      <a href="#team">六人分工</a>
+    </nav>
+    <a class="btn btn-sm btn-red" href="static/Group14_Proposal.pdf" target="_blank" rel="noopener">
+      <svg class="ic"><use href="#i-paper"/></svg><span>项目计划书 PDF</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======================= Hero ======================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="org">
+      <span class="org-dot">同济</span>
+      <span>同济大学 ·《人工智能与模式识别》课程联合项目 · 第 14 组</span>
+    </div>
+    <h1 class="title"><span class="wm-oa">OA</span><span class="wm-faid">-FAID</span></h1>
+    <p class="sub1">Orthogonal Anonymization &amp; Zero-Texture 3D Expression Retargeting</p>
+    <p class="sub2">面向智能座舱的隐私保护人脸表情识别三模块联合系统</p>
+    <div class="hero-sota">
+      <svg class="ic"><use href="#i-crown"/></svg>
+      <span>官方模块一 <b>0.0% 身份认回率</b> (0 / 209) &nbsp;·&nbsp; 五点对齐表情一致率 <b>96.2%</b></span>
+    </div>
+
+    <p class="authors">
+      <span>王政鈞<sup>2*</sup></span>
+      <span>程海峰<sup>2*</sup></span>
+      <span>王嘉逸<sup>1</sup></span>
+      <span>何思远<sup>1</sup></span>
+      <span>汪昱恒<sup>3</sup></span>
+      <span>郭欣怡<sup>3</sup></span>
+    </p>
+    <p class="affil">
+      <span><sup>1</sup>模块一：人脸身份识别 (MTCNN + VGGFace2 FaceNet)</span>
+      <span><sup>2</sup>模块二：解耦人脸匿名化 (OA-FAID v4)</span>
+      <span><sup>3</sup>模块三：七类表情识别 (FER-2013 VGGNet)</span>
+    </p>
+
+    <div class="links">
+      <a class="btn btn-red" href="#interactive"><svg class="ic"><use href="#i-sliders"/></svg><span>进入三模块交互实验台</span></a>
+      <a class="btn" href="#gallery"><svg class="ic"><use href="#i-eye"/></svg><span>14 例多工况视觉画廊</span></a>
+      <a class="btn" href="#results"><svg class="ic"><use href="#i-podium"/></svg><span>联合评测榜单</span></a>
+      <a class="btn" href="static/Group14_Proposal.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-paper"/></svg><span>计划书全文</span></a>
+    </div>
+  </div>
+
+  <p class="tldr">
+    在<b>严格单次前向推理、零测试期筛图</b>约束下，先通过<b>表情去偏圆锥正交虚拟身份替换</b>彻底阻断身份认回，再以<b>零原图像素介入的自适应三维关键点死区校准重演</b>恢复眼口细微动作，在保持座舱姿态、配饰脱敏与手部遮挡无损的同时实现高保真情绪感知。
+  </p>
+
+  <!-- Headline 4 SOTA Cards -->
+  <div class="stats">
+    <div class="stat hot">
+      <span class="sota"><svg class="ic"><use href="#i-crown"/></svg>PRIVACY</span>
+      <div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div>
+      <div class="stat-v">0.0<small>%</small></div>
+      <div class="stat-k">模块一官方冻结模型匿名认回率</div>
+      <div class="stat-t">Pins Fixed + Fresh 共 209 张有效原图 100% 识别 → 匿名后 0 例被认回</div>
+    </div>
+    <div class="stat">
+      <div class="badge"><svg class="ic"><use href="#i-trend"/></svg></div>
+      <div class="stat-v sm">68.6<small>%</small> <span class="arrow">→</span> 96.2<small>%</small></div>
+      <div class="stat-k">五点对齐七类表情一致率</div>
+      <div class="stat-t">较扩散重绘基线提升 +27.6 个百分点 (κ = 0.924)，单模型 VGG-LF 达 84.8%</div>
+    </div>
+    <div class="stat">
+      <div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div>
+      <div class="stat-v">98.84<small>%</small></div>
+      <div class="stat-k">模块一 2,626 张全量测试集准确率</div>
+      <div class="stat-t">冻结 VGGFace2 FaceNet + 105 类线性分类头，全量端到端准确率 97.33%</div>
+    </div>
+    <div class="stat">
+      <div class="badge"><svg class="ic"><use href="#i-globe"/></svg></div>
+      <div class="stat-v sm">90.8<small>%</small>–93.3<small>%</small></div>
+      <div class="stat-k">跨三套独立留出集七类一致率</div>
+      <div class="stat-t">锁死权重零调参迁移至未见换照集与 CelebA-HQ 千人库，盲测认回 ≤ 1.9%</div>
+    </div>
+  </div>
+
+  <!-- ======================= 14-Case Multi-Scenario Teaser Wall ======================= -->
+  <div class="teaser-sec" id="gallery">
+    <div class="clips-h">
+      <svg class="ic"><use href="#i-shield"/></svg>
+      <b>座舱复杂工况组 · 配饰脱敏、手部遮挡与侧向强光 (6 例)</b>
+      <span>左：原始采集图 · 右：OA-FAID v4 单次前向输出</span>
+      <span class="pill-hint">点击任意卡片载入下方交互实验台</span>
+    </div>
+    <div class="wall-grid-6" id="wallCockpit"></div>
+
+    <div class="clips-h">
+      <svg class="ic"><use href="#i-spark"/></svg>
+      <b>全类别情绪保真组 · 剧烈张口与细微负向表情重演 (8 例)</b>
+      <span>覆盖开心、愤怒、惊讶、悲伤等高低幅度面部动作单元 (AU)</span>
+    </div>
+    <div class="wall-grid-8" id="wallEmotion"></div>
+    <p class="cap">14 组真实测试集单次前向输出（零人工挑图、零测试期候选筛选）：人物生物身份均已替换为正交虚拟人，眼镜框被干净脱敏，手指遮挡、侧光肤色与微表情肌肉几何完整保留。</p>
+  </div>
+</section>
+
+<!-- ======================= Live 3-Module Interactive Studio ======================= -->
+<section class="sec alt" id="interactive">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-sliders"/></svg>Interactive Joint Sandbox</span>
+      <h2>三模块全链路在线交互实验台</h2>
+      <p class="lead">内置全部 14 组典型人像 × 5 种匿名化方案 × 连续隐私测地线旋钮 λ ∈ [0, 1]（共 126 组三模块官方权重真实输出，浏览器内存预解码 &lt; 1 ms 丝滑切换）。</p>
+    </div>
+
+    <!-- 14-Avatar Selector Bar -->
+    <div class="studio-bar" id="avatarStrip"></div>
+
+    <div class="studio-grid">
+      <!-- Left: Visual Portrait Stage -->
+      <div class="card stage-card">
+        <div class="stage-top">
+          <div class="stage-title-blk">
+            <b id="activeCaseTitle">01 · 黑框眼镜</b>
+            <span id="activeCaseDesc">强辨识度粗黑镜框语义擦除与平静神态保持</span>
+          </div>
+          <div class="view-pills">
+            <button class="v-pill active" id="vpPair" onclick="setStageMode('pair')">并排对比</button>
+            <button class="v-pill" id="vpSplit" onclick="setStageMode('split')">无级拖拽分屏</button>
+            <button class="v-pill" id="vpHeat" onclick="setStageMode('heat')">三维动作场</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Balanced Side-by-Side Portraits -->
+        <div class="pair-grid" id="pairStage">
+          <div class="portrait-frame">
+            <div class="img-holder"><img id="origImg" alt=""></div>
+            <div class="portrait-meta">
+              <span>原始座舱采集画面</span>
+              <b id="origExpLabel">--</b>
+            </div>
+          </div>
+          <div class="portrait-frame">
+            <div class="img-holder">
+              <img id="anonBufA" class="xfade-layer front" alt="">
+              <img id="anonBufB" class="xfade-layer" alt="">
+            </div>
+            <div class="portrait-meta">
+              <span id="rightStageTitle">匿名化生成画面</span>
+              <b id="anonExpLabel">--</b>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Interactive Split Curtain -->
+        <div class="curtain-holder" id="splitStage">
+          <img id="splitAnonImg" alt="">
+          <div class="c-clip" id="splitOrigClip"><img id="splitOrigImg" alt=""></div>
+          <div class="c-line" id="splitLine"><div class="c-handle">↔</div></div>
+        </div>
+
+        <!-- Controls Footer -->
+        <div class="controls-footer">
+          <div class="control-line">
+            <span class="ctrl-label">处理方案</span>
+            <div class="method-track" id="methodRow">
+              <div class="m-glider" id="methodGlider"></div>
+              <button class="m-chip active" data-mode="oa_faid">本方案 OA-FAID v4</button>
+              <button class="m-chip" data-mode="neuorth_fast">无三维重演</button>
+              <button class="m-chip" data-mode="fixed_swap">固定虚拟身份</button>
+              <button class="m-chip" data-mode="blur">高斯模糊</button>
+              <button class="m-chip" data-mode="pixelate">像素马赛克</button>
+            </div>
+          </div>
+          <div class="control-line">
+            <span class="ctrl-label">隐私强度 λ</span>
+            <div class="slider-wrap">
+              <span style="font-size:12px;color:var(--mute);">原貌 0.00</span>
+              <input type="range" class="braun-slider" id="lambdaSlider" min="0" max="1" step="0.25" value="1.00">
+              <span style="font-size:12px;color:var(--mute);">正交 1.00</span>
+              <span class="lam-num" id="lamVal">1.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Module 1 & Module 3 Official Telemetry -->
+      <div class="readout-stack">
+        <!-- Module 1 Card -->
+        <div class="card info-card">
+          <div class="info-head">
+            <span class="info-title"><svg class="ic"><use href="#i-shield"/></svg>模块一 · 身份识别隐私核验 (FaceNet)</span>
+            <span class="pill-state state-ok" id="m1State">隐私已保护</span>
+          </div>
+
+          <div class="id-flow">
+            <div class="id-col">
+              <small>原图身份 / 数据源</small>
+              <strong id="m1OrigName">--</strong>
+            </div>
+            <div style="color:var(--mute);font-family:var(--mono);">→</div>
+            <div class="id-col">
+              <small>模块一核验结论</small>
+              <strong id="m1AnonName">--</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="sim-row-top">
+              <span>原图与匿名图 FaceNet 特征余弦相似度</span>
+              <span class="mono" id="fnCosText">--</span>
+            </div>
+            <div class="sim-track">
+              <div class="sim-fill" id="fnBar" style="width:10%"></div>
+              <div class="sim-tick" title="认回警戒线 τ = 0.32"></div>
+            </div>
+            <div class="sim-note">
+              <span id="auxCosText">SFace -- · ArcFace --</span>
+              <span>认回警戒线 τ = 0.32</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 3 Card -->
+        <div class="card info-card">
+          <div class="info-head">
+            <span class="info-title"><svg class="ic"><use href="#i-spark"/></svg>模块三 · 七类表情识别 (五点对齐口径)</span>
+            <span class="pill-state state-ok" id="m3State">表情一致</span>
+          </div>
+
+          <div class="exp-summary">
+            <div class="exp-big" id="m3Headline">-- → --</div>
+            <div class="exp-legend">
+              <span><i class="lg-box" style="background:var(--rose);"></i>原图概率</span>
+              <span><i class="lg-box" style="background:var(--red);"></i>匿名图概率</span>
+            </div>
+          </div>
+
+          <div class="exp-list" id="expBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Overview ======================= -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-paper"/></svg>Overview</span>
+      <h2>身份与表情的表征解耦，面向真实智能座舱闭环</h2>
+    </div>
+    <div class="abs-grid">
+      <div class="card abstract">
+        <h3><svg class="ic"><use href="#i-paper"/></svg>Project Abstract</h3>
+        <p>在智能汽车座舱驾驶员状态监测（DSM）中，车载摄像头持续采集高分辨率正脸视频以识别路怒、疲劳悲伤与突发惊恐等情绪状态，但原始图像极易造成驾驶员生物身份与配饰特征的严重隐私泄露。传统高斯模糊与马赛克在抹除身份的同时会导致人脸漏检率飙升且表情完全丧失；局部扩散重绘则存在口眼动作随机改写与背景幻觉伪影；而直接拷贝原图高频残差的像素修补又会通过眉骨和眼周纹理引发盲测重识别泄露。本文提出 <b>OA-FAID v4</b> 两阶段解耦框架：第一阶段在超球面构建<b>去除微笑偏置的圆锥正交虚拟身份子空间</b>，结合 19 类语义解析实现眼镜配饰脱敏、手部遮挡保护与车内侧光协调；第二阶段完全摒弃原图像素纹理拷贝，仅以虚拟匿名脸自身作为三维体素外观源，通过<b>解剖骨相严格锁死的自适应三维关键点死区校准网络</b>驱动表情形变。在三模块闭环联测中，本方案在模块一官方冻结模型上实现 <b>0.0% (0/209)</b> 身份认回率，五点对齐表情一致率达 <b>96.2%</b>。</p>
+      </div>
+      <div class="glance">
+        <div class="g-item">
+          <div class="badge"><svg class="ic"><use href="#i-target"/></svg></div>
+          <div><b>表情去偏正交虚拟身份</b><span>利用 SVD 剔除虚拟原型中的微笑偏置分量，沿大排斥角 (β = 0.90) 测地线连续调控隐私强度 λ ∈ [0, 1]。</span></div>
+        </div>
+        <div class="g-item">
+          <div class="badge"><svg class="ic"><use href="#i-cube"/></svg></div>
+          <div><b>零原图纹理三维动作校准</b><span>严格锁死眼距与颧骨刚体锚点，仅通过 21×3 隐式关键点非线性死区增益唤醒微弱皱眉、悲伤与张口动作。</span></div>
+        </div>
+        <div class="g-item">
+          <div class="badge"><svg class="ic"><use href="#i-layers"/></svg></div>
+          <div><b>BiSeNet 语义配饰脱敏与抗遮挡</b><span>像素级分离皮肤、眼镜框与前景手部遮挡，消除强辨识度黑框眼镜泄露，同时保证手指边缘零重影。</span></div>
+        </div>
+        <div class="g-item">
+          <div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div>
+          <div><b>零数据泄露 · 单次前向推理</b><span>训练与定参仅在身份完全隔离的 CelebA-HQ 子集完成，推理期绝不调用任何评测器做多候选筛图。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Method & Figures ======================= -->
+<section class="sec alt" id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-flow"/></svg>Method &amp; Architecture</span>
+      <h2>两阶段正交去身份与三维动作重演架构</h2>
+      <p class="lead">Stage 1 负责在保持姿态、光照与遮挡拓扑的前提下彻底切断源身份关联；Stage 2 在零源像素纹理介入下精准补偿解耦换脸损失的细微表情几何。</p>
+    </div>
+
+    <figure class="fig">
+      <a class="zoom-trigger" href="static/figures/fig2_pipeline_glasses.webp" onclick="openLightbox(event, this.href)">
+        <img src="static/figures/fig2_pipeline_glasses.webp" alt="OA-FAID Pipeline Architecture" loading="lazy">
+      </a>
+      <figcaption><b>图 1 · OA-FAID 两阶段解耦匿名化与零纹理三维表情补偿总架构（点击图片可放大检视 300-DPI 原图）</b>。输入座舱图像经五点对齐后，在 Stage 1 通过圆锥正交投射与 SVD 表情去偏合成匿名身份向量，并结合 BiSeNet 19 类语义掩码实现眼镜框擦除与 Lab 光照原位融合；Stage 2 仅从已匿名图像提取三维体素外观体 <i>f</i><sub>anon</sub>，以校准后的三维表情位移驱动形变解码。</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <a class="zoom-trigger" href="static/figures/fig1_real_teaser.webp" onclick="openLightbox(event, this.href)">
+        <img src="static/figures/fig1_real_teaser.webp" alt="OA-FAID Real Experimental Teaser" loading="lazy">
+      </a>
+      <figcaption><b>图 2 · 智能座舱多工况实测效果与 λ 隐私-效用连续调控帕累托表现</b>。对比高斯模糊、马赛克与扩散重绘，本方案在彻底阻断跨模型盲测认回的同时完整保留驾驶场景上下文与细粒度面部动作。</figcaption>
+    </figure>
+
+    <div class="stages">
+      <div class="card stage">
+        <div class="stage-top-h">
+          <div class="stage-num">1</div>
+          <div><h3>去偏正交虚拟身份与语义融合</h3><p class="stage-goal">Debiased Orthogonal Identity &amp; Semantic Compositing</p></div>
+        </div>
+        <ul class="steps">
+          <li><svg class="ic"><use href="#i-target"/></svg><span><b>圆锥正交排斥子空间。</b>在 512 维单位超球面上选择肤色匹配的虚拟原型，沿与原身份夹角 β = 0.90 rad 的方向投射，并通过 SVD 正交投影剥离原型夹带的幻觉微笑分量。</span></li>
+          <li><svg class="ic"><use href="#i-eye"/></svg><span><b>眼镜配饰强制脱敏。</b>利用 BiSeNet 显式提取类别 6（<code>eye_g</code> 眼镜框）并外扩融合掩码，用虚拟人眼周完整覆盖极具个人辨识度的黑框/金属框眼镜。</span></li>
+          <li><svg class="ic"><use href="#i-layers"/></svg><span><b>遮挡孔洞保护与光照协调。</b>保留脸前手指与托腮手掌区域不被换脸纹理污染，仅在纯皮肤区对齐 Lab 均值与方差以融入车内侧窗光影。</span></li>
+        </ul>
+      </div>
+
+      <div class="card stage s2">
+        <div class="stage-top-h">
+          <div class="stage-num">2</div>
+          <div><h3>解剖骨相锁死自适应三维重演</h3><p class="stage-goal">Bone-Locked Adaptive 3D Expression Retargeting</p></div>
+        </div>
+        <ul class="steps">
+          <li><svg class="ic"><use href="#i-cube"/></svg><span><b>零源像素外观隔离。</b>三维体素外观特征 100% 提取自 Stage 1 已匿名图像，从物理链路上根除源图像素高频眉眼骨相回流导致的盲测重识别。</span></li>
+          <li><svg class="ic"><use href="#i-bolt"/></svg><span><b>解剖安全子空间掩码。</b>在 21×3 隐式关键点中严格锁死刚体颧骨锚点与横向眼距通道，仅开放纵向眼睑开合（AU5/7）、眉心聚拢（AU1/2/4）与口唇下颌通道（AU12/15/25/26）。</span></li>
+          <li><svg class="ic"><use href="#i-trend"/></svg><span><b>微表情死区唤醒与对比度保持。</b>校准网络 <i>g<sub>φ</sub></i> 对易被换脸瓶颈压平的微弱皱眉和悲伤垂嘴角赋予自适应增益，并禁止解码色温匹配压低张口明度对比度。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="keep-rule">
+      <div class="badge"><svg class="ic"><use href="#i-check"/></svg></div>
+      <div>
+        <b>严格零数据泄露与单次前向评测协议 (Zero-Leakage &amp; Single-Pass Protocol)</b>
+        <span>校准网络与精修器仅在排除全部 1,028 个测试身份的 CelebA-HQ 隔离子集（335 训练 / 46 验证，0% 接触 Pins 与 FER-2013）上训练定参；所有测试集在模型冻结后仅执行一次前向推理，绝不在测试期使用任何身份或表情评测器挑选候选图。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Quantitative Results ======================= -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-podium"/></svg>Joint Evaluation · Three Modules</span>
+      <h2>三模块联合评测对比榜单</h2>
+      <p class="lead">模块一采用王嘉逸、何思远交付的官方冻结分类头（SHA-256 校验）；模块三表情评测统一采用五点相似对齐标准裁剪协议，在 Pins Fixed 105、Pins Fresh 105 与 CelebA-HQ 120 三套留出集上全面复核。</p>
+    </div>
+
+    <!-- Leaderboard Table -->
+    <div class="card lb-card">
+      <div class="lb-scroll">
+        <table class="lb">
+          <thead>
+            <tr>
+              <th>匿名化方案 (Pins 105 固定联测集)</th>
+              <th class="num">人脸检出率 ↑</th>
+              <th class="num">模块一官方认回率 ↓</th>
+              <th class="num">SFace 独立盲测 ↓</th>
+              <th class="num">单模型 VGG-LF ↑</th>
+              <th class="num">双流 FER-2013 ↑</th>
+              <th>五点对齐表情一致率 ↑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ours top">
+              <td class="m">OA-FAID v4 (本方案 · 完整两阶段)<svg class="ic crown"><use href="#i-crown"/></svg></td>
+              <td class="num"><b>99.0%</b></td>
+              <td class="num"><b>0.0%</b></td>
+              <td class="num">1.9%</td>
+              <td class="num"><b>84.8%</b></td>
+              <td class="num"><b>92.4%</b></td>
+              <td><div class="score"><span class="track"><span class="fill" style="width:96.2%"></span></span><b>96.2%</b></div></td>
+            </tr>
+            <tr class="ours s1-row">
+              <td class="m">OA-FAID Stage-1 (去偏正交快速版 · 无 3D)</td>
+              <td class="num">99.0%</td>
+              <td class="num"><b>0.0%</b></td>
+              <td class="num"><b>1.0%</b></td>
+              <td class="num">72.4%</td>
+              <td class="num">88.6%</td>
+              <td><div class="score"><span class="track"><span class="fill" style="width:88.6%"></span></span><b>88.6%</b></div></td>
+            </tr>
+            <tr>
+              <td class="m">固定单一虚拟身份换脸 (Fixed Virtual ID)</td>
+              <td class="num">99.0%</td>
+              <td class="num">6.7%</td>
+              <td class="num">17.1%</td>
+              <td class="num">69.5%</td>
+              <td class="num">89.5%</td>
+              <td><div class="score"><span class="track"><span class="fill" style="width:93.3%"></span></span><b>93.3%</b></div></td>
+            </tr>
+            <tr>
+              <td class="m">扩散局部重绘 (SD 1.5 Inpainting)</td>
+              <td class="num">100.0%</td>
+              <td class="num">0.0%</td>
+              <td class="num">1.0%</td>
+              <td class="num">68.6%</td>
+              <td class="num">81.0%</td>
+              <td><div class="score"><span class="track"><span class="fill" style="width:84.8%"></span></span><b>84.8%</b></div></td>
+            </tr>
+            <tr>
+              <td class="m">自适应高斯模糊 (Gaussian Blur, σ = 0.12)</td>
+              <td class="num">54.3%</td>
+              <td class="num">12.3%</td>
+              <td class="num">5.7%</td>
+              <td class="num">12.4%</td>
+              <td class="num">19.0%</td>
+              <td><div class="score"><span class="track"><span class="fill" style="width:35.2%"></span></span><b>35.2%</b></div></td>
+            </tr>
+            <tr>
+              <td class="m">像素马赛克 (Pixelation, 8×8)</td>
+              <td class="num">39.0%</td>
+              <td class="num">7.3%</td>
+              <td class="num">0.0%</td>
+              <td class="num">0.0%</td>
+              <td class="num">0.0%</td>
+              <td><div class="score"><span class="track"><span class="fill" style="width:1.9%"></span></span><b>1.9%</b></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lb-note">注：模块一官方认回率按有效检出单人脸口径统计（端到端与双检出交集口径下本方案在 Pins Fixed 105 与 Fresh 105 上同样均为 0.0%）；原图在模块一官方模型上 Top-1 识别率为 100.0% (209/209)，在 SFace 盲测上为 97.1%。</div>
+    </div>
+
+    <!-- Dumbbell Chart: Stage 1 -> Stage 2 & Cross-Dataset Gains -->
+    <div class="card rs-card">
+      <div class="rs-top">
+        <div class="legend">
+          <span class="key"><i></i>Stage-1 无三维重演（或单模型起点）</span>
+          <span class="key"><i class="s2"></i>完整 OA-FAID v4 与双流校准体系</span>
+        </div>
+        <div class="rs-total">全程保持官方模块一身份认回率 <b>0.0%</b></div>
+      </div>
+
+      <div class="dumb">
+        <div class="dumb-row">
+          <div class="dumb-name"><b>负向与稀有情绪保真率</b><small>愤怒 / 悲伤 / 恐惧 / 惊讶 (冻结 VGG-LF)</small></div>
+          <div class="track2"><span class="seg" style="left:35.3%;width:41.2%"></span><span class="pt" style="left:35.3%"></span><span class="pt s2" style="left:76.5%"></span></div>
+          <div class="dumb-v">35.3% → <b>76.5%</b></div>
+        </div>
+        <div class="dumb-row">
+          <div class="dumb-name"><b>模块三单模型 VGG-LF 一致率</b><small>队友交付冻结权重 (Pins Fixed 105)</small></div>
+          <div class="track2"><span class="seg" style="left:72.4%;width:12.4%"></span><span class="pt" style="left:72.4%"></span><span class="pt s2" style="left:84.8%"></span></div>
+          <div class="dumb-v">72.4% → <b>84.8%</b></div>
+        </div>
+        <div class="dumb-row">
+          <div class="dumb-name"><b>五点对齐 FER+ 一致率</b><small>统一五点相似对齐裁剪 (Pins Fixed 105)</small></div>
+          <div class="track2"><span class="seg" style="left:88.6%;width:7.6%"></span><span class="pt" style="left:88.6%"></span><span class="pt s2" style="left:96.2%"></span></div>
+          <div class="dumb-v">88.6% → <b>96.2%</b></div>
+        </div>
+        <div class="dumb-row">
+          <div class="dumb-name"><b>Pins Fresh 105 未见新照集</b><small>同 105 人全新换照泛化检验 (零调参)</small></div>
+          <div class="track2"><span class="seg" style="left:71.4%;width:21.9%"></span><span class="pt" style="left:71.4%"></span><span class="pt s2" style="left:93.3%"></span></div>
+          <div class="dumb-v">71.4% → <b>93.3%</b></div>
+        </div>
+        <div class="dumb-row">
+          <div class="dumb-name"><b>CelebA-HQ 120 跨域千人库</b><small>1,000 人登记库盲测 (FaceNet 认回 0.83%)</small></div>
+          <div class="track2"><span class="seg" style="left:79.2%;width:11.6%"></span><span class="pt" style="left:79.2%"></span><span class="pt s2" style="left:90.8%"></span></div>
+          <div class="dumb-v">79.2% → <b>90.8%</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ins-grid">
+      <div class="card ins">
+        <div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <div><b>彻底消除环内评测盲区</b><span>固定虚拟身份虽在特定特征下看似脱敏，但在独立盲测 SFace 上仍有 17.1% 被认回；圆锥正交排斥将跨架构盲测认回率压制至 0.0%–1.9%。</span></div>
+      </div>
+      <div class="card ins">
+        <div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div>
+        <div><b>三维重演攻克负向微表情瓶颈</b><span>单纯换脸瓶颈极易将轻度皱眉与悲伤嘴角平滑为中性脸；自适应三维动作死区校准在不引入任何源图像素的前提下使负向情绪一致率跃升 41.2 个百分点。</span></div>
+      </div>
+      <div class="card ins">
+        <div class="badge"><svg class="ic"><use href="#i-globe"/></svg></div>
+        <div><b>跨数据集零调参稳健泛化</b><span>在完全未参与开发调参的 Pins 全新换照集与 CelebA-HQ 千人底库上，人脸检出率保持 100%，七类表情一致率稳定维持在 90.8%–93.3%。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Team & Citation ======================= -->
+<section class="sec alt" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-users"/></svg>Team &amp; Contributions</span>
+      <h2>第 14 组三模块协同分工</h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="card team-card">
+        <span class="team-mod">Module 01 · Identity Recognition</span>
+        <h4>人脸身份识别基线与隐私审计</h4>
+        <div class="team-members">王嘉逸 · 何思远</div>
+        <p>构建冻结 VGGFace2 FaceNet + 105 类线性分类头与训练集原型图库，完成 17,533 条数据去重审计与 SHA-256 权重锁定（2,626 测试集有效单脸准确率 98.84%）及三口径隐私评测协议。</p>
+      </div>
+      <div class="card team-card">
+        <span class="team-mod">Module 02 · Face Anonymization</span>
+        <h4>解耦匿名化与三维表情重演</h4>
+        <div class="team-members">王政鈞 · 程海峰</div>
+        <p>提出并实现 OA-FAID v4（表情去偏圆锥正交虚拟身份、BiSeNet 眼镜脱敏与抗遮挡融合、解剖安全自适应三维动作校准重演），完成多基线跨集盲测与三模块实时联调展示系统。</p>
+      </div>
+      <div class="card team-card">
+        <span class="team-mod">Module 03 · Expression Recognition</span>
+        <h4>七类表情模型选型与一致率评测</h4>
+        <div class="team-members">汪昱恒 · 郭欣怡</div>
+        <p>在 FER-2013 上完成原版、SE 注意力与局部特征融合三套 VGGNet 训练选型与五点相似对齐 10-Crop 配对评测接口（<code>predict_pairs.py</code>），协同完成双流七类温度校准分析。</p>
+      </div>
+    </div>
+
+    <div class="bib-box">
+      <button class="copy-btn" onclick="copyBib(this)">复制项目信息</button>
+<pre id="bibText" style="margin:0;">@misc{tongji2026oafaid_group14,
+  title   = {OA-FAID: Orthogonal Anonymization and Zero-Texture 3D Expression Retargeting for Intelligent Cockpits},
+  author  = {Wang, Zhengjun and Cheng, Haifeng and Wang, Jiayi and He, Siyuan and Wang, Yuheng and Guo, Xinyi},
+  note    = {Tongji University, Artificial Intelligence and Pattern Recognition Course Project (Group 14)},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  同济大学《人工智能与模式识别》课程项目 · 第 14 组 &nbsp;·&nbsp; OA-FAID Privacy-Preserving Cockpit Expression Recognition
+</footer>
+
+<!-- Lightbox for High-Res Figures -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+let allCases = [];
+let caseMap = new Map();
+let activeCaseId = "";
+let activeMode = "oa_faid";
+let stageMode = "pair";
+let activeBuf = "A";
+let dragging = false;
+
+const decodedCache = new Map();
+const zhM3 = {angry:"愤怒", disgust:"厌恶", fear:"恐惧", happy:"开心", neutral:"中性", sad:"悲伤", surprise:"惊讶"};
+const orderedClasses = ["happy", "neutral", "angry", "sad", "surprise", "fear", "disgust"];
+
+function predecode(url) {
+  if (!url || decodedCache.has(url)) return;
+  const im = new Image();
+  im.decoding = "async";
+  im.src = url;
+  if (im.decode) im.decode().catch(() => {});
+  decodedCache.set(url, im);
+}
+
+function predecodeCase(c) {
+  if (!c) return;
+  predecode(c.orig_url);
+  Object.values(c.states).forEach(st => {
+    predecode(st.anon_url);
+    if (st.gate_url) predecode(st.gate_url);
+  });
+}
+
+function positionGlider(animate = true) {
+  const btn = document.querySelector('.m-chip.active');
+  const glider = document.getElementById('methodGlider');
+  if (!btn || !glider) return;
+  if (!animate) glider.style.transition = 'none';
+  glider.style.width = `${btn.offsetWidth}px`;
+  glider.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+  if (!animate) { glider.offsetHeight; glider.style.transition = ''; }
+}
+
+function crossfadeAnon(url) {
+  if (!url) return;
+  const imgA = document.getElementById('anonBufA');
+  const imgB = document.getElementById('anonBufB');
+  const cur = activeBuf === "A" ? imgA : imgB;
+  const nxt = activeBuf === "A" ? imgB : imgA;
+
+  if (cur.getAttribute('src') === url) return;
+  if (!cur.getAttribute('src')) {
+    cur.src = url;
+    cur.className = 'xfade-layer front';
+    return;
+  }
+  const swap = () => {
+    cur.className = 'xfade-layer back';
+    nxt.className = 'xfade-layer front';
+    activeBuf = activeBuf === "A" ? "B" : "A";
+    setTimeout(() => { if (!cur.classList.contains('front')) cur.className = 'xfade-layer'; }, 190);
+  };
+  nxt.src = url;
+  if (nxt.decode) nxt.decode().then(swap).catch(swap);
+  else swap();
+}
+
+function ensureExpRows() {
+  const box = document.getElementById('expBars');
+  if (box.children.length === orderedClasses.length) return;
+  box.innerHTML = orderedClasses.map(c => `
+    <div class="exp-row">
+      <span class="exp-name">${zhM3[c]}</span>
+      <div class="exp-tracks">
+        <div class="e-track"><div class="e-orig" id="bo_${c}" style="width:1%"></div></div>
+        <div class="e-track"><div class="e-anon" id="ba_${c}" style="width:1%"></div></div>
+      </div>
+      <span class="exp-pct" id="pt_${c}">0% / <b>0%</b></span>
+    </div>`).join('');
+}
+
+function setStageMode(m) {
+  stageMode = m;
+  document.getElementById('vpPair').classList.toggle('active', m === 'pair');
+  document.getElementById('vpSplit').classList.toggle('active', m === 'split');
+  document.getElementById('vpHeat').classList.toggle('active', m === 'heat');
+  document.getElementById('pairStage').style.display = m === 'split' ? 'none' : 'grid';
+  document.getElementById('splitStage').style.display = m === 'split' ? 'block' : 'none';
+  renderCurrentState();
+}
+
+function selectCase(cid, scrollToStudio = false) {
+  activeCaseId = cid;
+  const c = caseMap.get(cid);
+  if (!c) return;
+  predecodeCase(c);
+  document.querySelectorAll('.case-avatar').forEach(b => b.classList.toggle('active', b.dataset.id === cid));
+  const idx = allCases.findIndex(x => x.id === cid) + 1;
+  document.getElementById('activeCaseTitle').textContent = `${String(idx).padStart(2, '0')} · ${c.label} (${c.dataset} #${c.sample_id})`;
+  document.getElementById('activeCaseDesc').textContent = c.desc;
+  renderCurrentState();
+  if (scrollToStudio) {
+    document.getElementById('interactive').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+}
+
+function renderCurrentState() {
+  const c = caseMap.get(activeCaseId);
+  if (!c) return;
+  const lam = Number(document.getElementById('lambdaSlider').value);
+  const snapLam = (Math.round(lam * 4) / 4).toFixed(2);
+  let skey = `${activeMode}|${snapLam}`;
+  if (!c.states[skey]) skey = `${activeMode}|1.00`;
+  const st = c.states[skey] || c.states["oa_faid|1.00"];
+
+  const origImg = document.getElementById('origImg');
+  if (origImg.getAttribute('src') !== c.orig_url) origImg.src = c.orig_url;
+  document.getElementById('splitOrigImg').src = c.orig_url;
+  document.getElementById('splitAnonImg').src = st.anon_url;
+
+  const gateFallback = (c.states["oa_faid|1.00"] && c.states["oa_faid|1.00"].gate_url) || st.anon_url;
+  if (stageMode === 'heat') {
+    crossfadeAnon(st.gate_url || gateFallback);
+    document.getElementById('rightStageTitle').textContent = '三维表情动作激活热力图';
+  } else {
+    crossfadeAnon(st.anon_url);
+    document.getElementById('rightStageTitle').textContent = '匿名化生成画面';
+  }
+
+  const sLbl = zhM3[c.m3_src.label] || '未检出';
+  const oLbl = zhM3[st.m3_out.label] || '未检出';
+  document.getElementById('origExpLabel').textContent = sLbl;
+  document.getElementById('anonExpLabel').textContent = oLbl;
+
+  // Module 1
+  document.getElementById('m1OrigName').textContent = c.src_identity;
+  const isReId = Boolean(st.reid || lam <= 0.1);
+  const anonEl = document.getElementById('m1AnonName');
+  anonEl.textContent = isReId ? '仍关联原身份' : '原身份已阻断 ✓';
+  anonEl.style.color = isReId ? 'var(--red)' : 'var(--ok-ink)';
+
+  const m1Badge = document.getElementById('m1State');
+  m1Badge.className = 'pill-state ' + (isReId ? 'state-warn' : 'state-ok');
+  m1Badge.textContent = isReId ? '身份未脱敏' : '隐私已保护';
+
+  const fnCos = Number(st.facenet_cosine || 0);
+  document.getElementById('fnCosText').textContent = (fnCos >= 0 ? '+' : '') + fnCos.toFixed(3);
+  const pct = Math.max(3, Math.min(100, ((fnCos + 0.12) / 1.0) * 100));
+  document.getElementById('fnBar').style.width = pct.toFixed(1) + '%';
+  document.getElementById('auxCosText').textContent =
+    `SFace ${(st.sface_cosine >= 0 ? '+' : '') + Number(st.sface_cosine).toFixed(3)} · ArcFace ${(st.arc_cosine >= 0 ? '+' : '') + Number(st.arc_cosine).toFixed(3)}`;
+
+  // Module 3
+  const matched = c.m3_src.detected && st.m3_out.detected && (c.m3_src.label === st.m3_out.label);
+  document.getElementById('m3Headline').textContent = `${sLbl}  →  ${oLbl}`;
+  const m3Badge = document.getElementById('m3State');
+  m3Badge.className = 'pill-state ' + (matched ? 'state-ok' : 'state-warn');
+  m3Badge.textContent = matched ? '表情一致' : '类别偏移';
+
+  ensureExpRows();
+  orderedClasses.forEach(cls => {
+    const p1 = Math.round((c.m3_src.probs[cls] || 0) * 100);
+    const p2 = Math.round((st.m3_out.probs[cls] || 0) * 100);
+    document.getElementById(`bo_${cls}`).style.width = `${Math.max(p1, 1)}%`;
+    document.getElementById(`ba_${cls}`).style.width = `${Math.max(p2, 1)}%`;
+    document.getElementById(`pt_${cls}`).innerHTML = `${p1}% / <b>${p2}%</b>`;
+  });
+}
+
+function buildWallTile(c) {
+  const expZh = zhM3[c.m3_src.label] || '稳态';
+  const div = document.createElement('div');
+  div.className = 'pair-tile';
+  div.onclick = () => selectCase(c.id, true);
+  div.innerHTML = `
+    <div class="pair-imgs">
+      <div class="p-half"><img src="${c.orig_url}" alt="" loading="lazy"><span class="p-corner">原图</span></div>
+      <div class="p-half"><img src="${c.hero_anon_url}" alt="" loading="lazy"><span class="p-corner anon">匿名</span></div>
+    </div>
+    <div class="tile-foot">
+      <b>${c.label} · ${expZh}</b>
+      <span>${c.tag_en}</span>
+    </div>`;
+  return div;
+}
+
+function initSplitDrag() {
+  const box = document.getElementById('splitStage');
+  const setR = (r) => {
+    const cl = Math.max(0.04, Math.min(0.96, r));
+    document.getElementById('splitOrigClip').style.clipPath = `inset(0 ${(1 - cl) * 100}% 0 0)`;
+    document.getElementById('splitLine').style.left = (cl * 100).toFixed(2) + '%';
+  };
+  const mv = (x) => {
+    const rect = box.getBoundingClientRect();
+    if (rect.width > 0) setR((x - rect.left) / rect.width);
+  };
+  box.addEventListener('pointerdown', e => { dragging = true; box.setPointerCapture(e.pointerId); mv(e.clientX); });
+  box.addEventListener('pointermove', e => { if (dragging) mv(e.clientX); });
+  box.addEventListener('pointerup', () => { dragging = false; });
+  setR(0.5);
+}
+
+function openLightbox(e, url) {
+  e.preventDefault();
+  document.getElementById('lightboxImg').src = url;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+function copyBib(btn) {
+  navigator.clipboard.writeText(document.getElementById('bibText').textContent);
+  btn.textContent = '已复制 ✓';
+  setTimeout(() => { btn.textContent = '复制项目信息'; }, 1600);
+}
+
+async function boot() {
+  initSplitDrag();
+  ensureExpRows();
+  window.addEventListener('resize', () => positionGlider(false));
+
+  const res = await fetch('static/data/cases.json');
+  const data = await res.json();
+  allCases = data.cases || [];
+  allCases.forEach(c => caseMap.set(c.id, c));
+
+  // Populate 14-Case Teaser Wall
+  const wCockpit = document.getElementById('wallCockpit');
+  const wEmotion = document.getElementById('wallEmotion');
+  const strip = document.getElementById('avatarStrip');
+
+  allCases.forEach((c, i) => {
+    if (c.group === 'cockpit') wCockpit.appendChild(buildWallTile(c));
+    else wEmotion.appendChild(buildWallTile(c));
+
+    const av = document.createElement('button');
+    av.className = 'case-avatar' + (i === 0 ? ' active' : '');
+    av.dataset.id = c.id;
+    av.innerHTML = `<div class="av-ring"><img src="${c.thumb_url}" alt=""></div><span class="av-lbl">${c.label}</span>`;
+    av.onclick = () => selectCase(c.id, false);
+    strip.appendChild(av);
+  });
+
+  document.querySelectorAll('.m-chip').forEach(btn => {
+    btn.onclick = () => {
+      activeMode = btn.dataset.mode;
+      document.querySelectorAll('.m-chip').forEach(x => x.classList.toggle('active', x === btn));
+      positionGlider(true);
+      // 传统模糊/马赛克固定显示 1.00，正交/虚拟身份支持滑杆连续过渡
+      const sl = document.getElementById('lambdaSlider');
+      sl.disabled = (activeMode !== 'oa_faid');
+      sl.style.opacity = (activeMode === 'oa_faid') ? '1' : '0.45';
+      if (activeMode !== 'oa_faid') {
+        sl.value = '1.00';
+        document.getElementById('lamVal').textContent = '1.00';
+      }
+      renderCurrentState();
+    };
+  });
+
+  const slider = document.getElementById('lambdaSlider');
+  slider.oninput = () => {
+    document.getElementById('lamVal').textContent = Number(slider.value).toFixed(2);
+    renderCurrentState();
+  };
+
+  requestAnimationFrame(() => positionGlider(false));
+  if (allCases.length) {
+    selectCase(allCases[0].id, false);
+    // 闲时预解码其余样例的主视图，保障全局点击零闪烁
+    setTimeout(() => allCases.slice(1).forEach(c => { predecode(c.orig_url); predecode(c.hero_anon_url); }), 300);
+  }
+
+  // Scroll Spy on Top Nav
+  const secs = ['gallery', 'interactive', 'overview', 'method', 'results', 'team'];
+  const navLinks = Array.from(document.querySelectorAll('#topNav a'));
+  window.addEventListener('scroll', () => {
+    let cur = 'interactive';
+    for (const id of secs) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 130) cur = id;
+    }
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === `#${cur}`));
+  }, {passive: true});
+}
+
+boot();
+</script>
+</body>
+</html>
