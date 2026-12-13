@@ -38,15 +38,15 @@
       <span><span class="wm-oa">OA</span><span class="wm-faid">-FAID</span></span>
     </a>
     <nav class="nav" id="topNav">
-      <a href="#gallery">14例视觉画廊</a>
-      <a href="#interactive" class="on">三模块在线交互台</a>
+      <a href="#gallery">定性对比</a>
+      <a href="#interactive" class="on">交互演示</a>
       <a href="#overview">项目概览</a>
-      <a href="#method">方法与架构</a>
-      <a href="#results">联合评测榜单</a>
-      <a href="#team">六人分工</a>
+      <a href="#method">方法架构</a>
+      <a href="#results">实验结果</a>
+      <a href="#team">团队分工</a>
     </nav>
     <a class="btn btn-sm btn-red" href="static/Group14_Proposal.pdf" target="_blank" rel="noopener">
-      <svg class="ic"><use href="#i-paper"/></svg><span>项目计划书 PDF</span>
+      <svg class="ic"><use href="#i-paper"/></svg><span>项目计划书</span>
     </a>
   </div>
 </header>
@@ -58,14 +58,14 @@
   <div class="wrap">
     <div class="org">
       <span class="org-dot">同济</span>
-      <span>同济大学 ·《人工智能与模式识别》课程联合项目 · 第 14 组</span>
+      <span>同济大学 ·《人工智能与模式识别》课程项目 · 第 14 组</span>
     </div>
     <h1 class="title"><span class="wm-oa">OA</span><span class="wm-faid">-FAID</span></h1>
     <p class="sub1">Orthogonal Anonymization &amp; Zero-Texture 3D Expression Retargeting</p>
-    <p class="sub2">面向智能座舱的隐私保护人脸表情识别三模块联合系统</p>
+    <p class="sub2">面向智能座舱的隐私保护人脸表情识别</p>
     <div class="hero-sota">
       <svg class="ic"><use href="#i-crown"/></svg>
-      <span>官方模块一 <b>0.0% 身份认回率</b> (0 / 209) &nbsp;·&nbsp; 五点对齐表情一致率 <b>96.2%</b></span>
+      <span>模块一身份认回率 <b>0.0%</b> &nbsp;·&nbsp; 五点对齐表情一致率 <b>96.2%</b></span>
     </div>
 
     <p class="authors">
@@ -77,21 +77,21 @@
       <span>郭欣怡<sup>3</sup></span>
     </p>
     <p class="affil">
-      <span><sup>1</sup>模块一：人脸身份识别 (MTCNN + VGGFace2 FaceNet)</span>
-      <span><sup>2</sup>模块二：解耦人脸匿名化 (OA-FAID v4)</span>
-      <span><sup>3</sup>模块三：七类表情识别 (FER-2013 VGGNet)</span>
+      <span><sup>1</sup>模块一：人脸身份识别</span>
+      <span><sup>2</sup>模块二：人脸匿名化</span>
+      <span><sup>3</sup>模块三：人脸表情识别</span>
     </p>
 
     <div class="links">
-      <a class="btn btn-red" href="#interactive"><svg class="ic"><use href="#i-sliders"/></svg><span>进入三模块交互实验台</span></a>
-      <a class="btn" href="#gallery"><svg class="ic"><use href="#i-eye"/></svg><span>14 例多工况视觉画廊</span></a>
-      <a class="btn" href="#results"><svg class="ic"><use href="#i-podium"/></svg><span>联合评测榜单</span></a>
-      <a class="btn" href="static/Group14_Proposal.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-paper"/></svg><span>计划书全文</span></a>
+      <a class="btn btn-red" href="#interactive"><svg class="ic"><use href="#i-sliders"/></svg><span>交互演示</span></a>
+      <a class="btn" href="#gallery"><svg class="ic"><use href="#i-eye"/></svg><span>定性对比</span></a>
+      <a class="btn" href="#results"><svg class="ic"><use href="#i-podium"/></svg><span>实验结果</span></a>
+      <a class="btn" href="static/Group14_Proposal.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-paper"/></svg><span>项目计划书</span></a>
     </div>
   </div>
 
   <p class="tldr">
-    在<b>严格单次前向推理、零测试期筛图</b>约束下，先通过<b>表情去偏圆锥正交虚拟身份替换</b>彻底阻断身份认回，再以<b>零原图像素介入的自适应三维关键点死区校准重演</b>恢复眼口细微动作，在保持座舱姿态、配饰脱敏与手部遮挡无损的同时实现高保真情绪感知。
+    通过<b>去偏圆锥正交虚拟身份替换</b>消除人脸生物身份特征，并结合<b>零源图像素介入的三维关键点表情重演</b>恢复眼口细微动作，在擦除眼镜配饰、保留手部遮挡与车内光照的同时维持下游表情识别精度。
   </p>
 
   <!-- Headline 4 SOTA Cards -->
@@ -100,26 +100,26 @@
       <span class="sota"><svg class="ic"><use href="#i-crown"/></svg>PRIVACY</span>
       <div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div>
       <div class="stat-v">0.0<small>%</small></div>
-      <div class="stat-k">模块一官方冻结模型匿名认回率</div>
-      <div class="stat-t">Pins Fixed + Fresh 共 209 张有效原图 100% 识别 → 匿名后 0 例被认回</div>
+      <div class="stat-k">匿名图身份认回率</div>
+      <div class="stat-t">209 张测试原图身份识别准确率 100%，匿名处理后 0 例被认回原身份</div>
     </div>
     <div class="stat">
       <div class="badge"><svg class="ic"><use href="#i-trend"/></svg></div>
       <div class="stat-v sm">68.6<small>%</small> <span class="arrow">→</span> 96.2<small>%</small></div>
-      <div class="stat-k">五点对齐七类表情一致率</div>
-      <div class="stat-t">较扩散重绘基线提升 +27.6 个百分点 (κ = 0.924)，单模型 VGG-LF 达 84.8%</div>
+      <div class="stat-k">五点对齐表情一致率</div>
+      <div class="stat-t">较局部扩散重绘基线提升 27.6 个百分点，模块三单模型一致率达 84.8%</div>
     </div>
     <div class="stat">
       <div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div>
       <div class="stat-v">98.84<small>%</small></div>
-      <div class="stat-k">模块一 2,626 张全量测试集准确率</div>
-      <div class="stat-t">冻结 VGGFace2 FaceNet + 105 类线性分类头，全量端到端准确率 97.33%</div>
+      <div class="stat-k">模块一原图身份识别准确率</div>
+      <div class="stat-t">基于 Pins 留出集 2,586 张有效单人脸测定，2,626 张全量端到端准确率 97.33%</div>
     </div>
     <div class="stat">
       <div class="badge"><svg class="ic"><use href="#i-globe"/></svg></div>
       <div class="stat-v sm">90.8<small>%</small>–93.3<small>%</small></div>
-      <div class="stat-k">跨三套独立留出集七类一致率</div>
-      <div class="stat-t">锁死权重零调参迁移至未见换照集与 CelebA-HQ 千人库，盲测认回 ≤ 1.9%</div>
+      <div class="stat-k">跨测试集七类表情一致率</div>
+      <div class="stat-t">在 Pins 固定集、未见换照集与 CelebA-HQ 千人底库上稳定泛化，盲测认回率不超过 1.9%</div>
     </div>
   </div>
 
@@ -127,19 +127,19 @@
   <div class="teaser-sec" id="gallery">
     <div class="clips-h">
       <svg class="ic"><use href="#i-shield"/></svg>
-      <b>座舱复杂工况组 · 配饰脱敏、手部遮挡与侧向强光 (6 例)</b>
-      <span>左：原始采集图 · 右：OA-FAID v4 单次前向输出</span>
-      <span class="pill-hint">点击任意卡片载入下方交互实验台</span>
+      <b>座舱复杂工况 · 配饰擦除、手部遮挡与侧向光照</b>
+      <span>左为原图，右为匿名化输出</span>
+      <span class="pill-hint">点击样本可在下方交互台查看详情</span>
     </div>
     <div class="wall-grid-6" id="wallCockpit"></div>
 
     <div class="clips-h">
       <svg class="ic"><use href="#i-spark"/></svg>
-      <b>全类别情绪保真组 · 剧烈张口与细微负向表情重演 (8 例)</b>
-      <span>覆盖开心、愤怒、惊讶、悲伤等高低幅度面部动作单元 (AU)</span>
+      <b>多类别情绪表现 · 大幅度张口与细微负向表情</b>
+      <span>覆盖开心、中性、愤怒、惊讶与悲伤等典型神态</span>
     </div>
     <div class="wall-grid-8" id="wallEmotion"></div>
-    <p class="cap">14 组真实测试集单次前向输出（零人工挑图、零测试期候选筛选）：人物生物身份均已替换为正交虚拟人，眼镜框被干净脱敏，手指遮挡、侧光肤色与微表情肌肉几何完整保留。</p>
+    <p class="cap">上述测试样本中，人物面部身份均已替换为正交虚拟身份，高辨识度眼镜框被擦除，脸前手指遮挡、侧光肤色过渡及眼口表情几何得到自然保留。</p>
   </div>
 </section>
 
@@ -147,9 +147,9 @@
 <section class="sec alt" id="interactive">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow"><svg class="ic"><use href="#i-sliders"/></svg>Interactive Joint Sandbox</span>
-      <h2>三模块全链路在线交互实验台</h2>
-      <p class="lead">内置全部 14 组典型人像 × 5 种匿名化方案 × 连续隐私测地线旋钮 λ ∈ [0, 1]（共 126 组三模块官方权重真实输出，浏览器内存预解码 &lt; 1 ms 丝滑切换）。</p>
+      <span class="eyebrow"><svg class="ic"><use href="#i-sliders"/></svg>Interactive Demo</span>
+      <h2>三模块联合交互演示</h2>
+      <p class="lead">选择测试人像，对比不同匿名化方法并调节隐私强度参数 λ，同步查看身份核验与七类表情识别结果。</p>
     </div>
 
     <!-- 14-Avatar Selector Bar -->
@@ -204,7 +204,7 @@
             <span class="ctrl-label">处理方案</span>
             <div class="method-track" id="methodRow">
               <div class="m-glider" id="methodGlider"></div>
-              <button class="m-chip active" data-mode="oa_faid">本方案 OA-FAID v4</button>
+              <button class="m-chip active" data-mode="oa_faid">本方案 OA-FAID</button>
               <button class="m-chip" data-mode="neuorth_fast">无三维重演</button>
               <button class="m-chip" data-mode="fixed_swap">固定虚拟身份</button>
               <button class="m-chip" data-mode="blur">高斯模糊</button>
@@ -228,7 +228,7 @@
         <!-- Module 1 Card -->
         <div class="card info-card">
           <div class="info-head">
-            <span class="info-title"><svg class="ic"><use href="#i-shield"/></svg>模块一 · 身份识别隐私核验 (FaceNet)</span>
+            <span class="info-title"><svg class="ic"><use href="#i-shield"/></svg>模块一 · 身份识别核验</span>
             <span class="pill-state state-ok" id="m1State">隐私已保护</span>
           </div>
 
@@ -263,7 +263,7 @@
         <!-- Module 3 Card -->
         <div class="card info-card">
           <div class="info-head">
-            <span class="info-title"><svg class="ic"><use href="#i-spark"/></svg>模块三 · 七类表情识别 (五点对齐口径)</span>
+            <span class="info-title"><svg class="ic"><use href="#i-spark"/></svg>模块三 · 七类表情识别</span>
             <span class="pill-state state-ok" id="m3State">表情一致</span>
           </div>
 
@@ -287,29 +287,29 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><svg class="ic"><use href="#i-paper"/></svg>Overview</span>
-      <h2>身份与表情的表征解耦，面向真实智能座舱闭环</h2>
+      <h2>座舱场景下的身份脱敏与表情保真</h2>
     </div>
     <div class="abs-grid">
       <div class="card abstract">
         <h3><svg class="ic"><use href="#i-paper"/></svg>Project Abstract</h3>
-        <p>在智能汽车座舱驾驶员状态监测（DSM）中，车载摄像头持续采集高分辨率正脸视频以识别路怒、疲劳悲伤与突发惊恐等情绪状态，但原始图像极易造成驾驶员生物身份与配饰特征的严重隐私泄露。传统高斯模糊与马赛克在抹除身份的同时会导致人脸漏检率飙升且表情完全丧失；局部扩散重绘则存在口眼动作随机改写与背景幻觉伪影；而直接拷贝原图高频残差的像素修补又会通过眉骨和眼周纹理引发盲测重识别泄露。本文提出 <b>OA-FAID v4</b> 两阶段解耦框架：第一阶段在超球面构建<b>去除微笑偏置的圆锥正交虚拟身份子空间</b>，结合 19 类语义解析实现眼镜配饰脱敏、手部遮挡保护与车内侧光协调；第二阶段完全摒弃原图像素纹理拷贝，仅以虚拟匿名脸自身作为三维体素外观源，通过<b>解剖骨相严格锁死的自适应三维关键点死区校准网络</b>驱动表情形变。在三模块闭环联测中，本方案在模块一官方冻结模型上实现 <b>0.0% (0/209)</b> 身份认回率，五点对齐表情一致率达 <b>96.2%</b>。</p>
+        <p>智能座舱驾驶员状态监测依赖车载摄像头持续采集正面人脸图像，以识别愤怒、疲劳、悲伤与突发惊恐等情绪变化，但原始图像直接包含驾驶员的个人生物身份与配饰特征。传统高斯模糊与像素马赛克在抹除身份的同时会显著降低人脸检出率并破坏五官几何；局部扩散重绘容易改写口眼开合动作；直接回填原图高频像素残差则会通过眉眼纹理造成跨模型重识别。为此，本项目提出 <b>OA-FAID</b> 两阶段解耦匿名化方法：第一阶段在单位超球面上构建去除微笑偏置的圆锥正交虚拟身份子空间，结合面部语义解析完成眼镜擦除、手部遮挡保护与车内光照匹配；第二阶段不引入原图像素纹理，仅以第一阶段生成的匿名人脸作为三维外观源，通过锁定骨相锚点的三维关键点形变补偿细微表情动作。联合实验表明，本方法在模块一身份模型上实现 <b>0.0%</b> 身份认回率，五点对齐表情一致率达到 <b>96.2%</b>。</p>
       </div>
       <div class="glance">
         <div class="g-item">
           <div class="badge"><svg class="ic"><use href="#i-target"/></svg></div>
-          <div><b>表情去偏正交虚拟身份</b><span>利用 SVD 剔除虚拟原型中的微笑偏置分量，沿大排斥角 (β = 0.90) 测地线连续调控隐私强度 λ ∈ [0, 1]。</span></div>
+          <div><b>去偏正交虚拟身份</b><span>利用奇异值分解剔除虚拟身份原型中的微笑偏置分量，沿超球面大排斥角测地线连续调节隐私强度 λ。</span></div>
         </div>
         <div class="g-item">
           <div class="badge"><svg class="ic"><use href="#i-cube"/></svg></div>
-          <div><b>零原图纹理三维动作校准</b><span>严格锁死眼距与颧骨刚体锚点，仅通过 21×3 隐式关键点非线性死区增益唤醒微弱皱眉、悲伤与张口动作。</span></div>
+          <div><b>零源纹理三维表情重演</b><span>固定眼距与颧骨等刚体骨相通道，仅对眼睑开合、眉心聚拢与口唇动作施加非线性增益补偿。</span></div>
         </div>
         <div class="g-item">
           <div class="badge"><svg class="ic"><use href="#i-layers"/></svg></div>
-          <div><b>BiSeNet 语义配饰脱敏与抗遮挡</b><span>像素级分离皮肤、眼镜框与前景手部遮挡，消除强辨识度黑框眼镜泄露，同时保证手指边缘零重影。</span></div>
+          <div><b>语义配饰擦除与抗遮挡</b><span>基于 19 类面部语义掩码分离皮肤、眼镜与前景手部遮挡，擦除高辨识度镜框并避免手指边缘重影。</span></div>
         </div>
         <div class="g-item">
           <div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div>
-          <div><b>零数据泄露 · 单次前向推理</b><span>训练与定参仅在身份完全隔离的 CelebA-HQ 子集完成，推理期绝不调用任何评测器做多候选筛图。</span></div>
+          <div><b>跨集隔离训练与单次前向测试</b><span>三维动作校准网络仅在身份隔离的 CelebA-HQ 子集上训练定参，全部测试集均在权重锁定后单次前向生成。</span></div>
         </div>
       </div>
     </div>
@@ -322,21 +322,21 @@
     <div class="sec-head">
       <span class="eyebrow"><svg class="ic"><use href="#i-flow"/></svg>Method &amp; Architecture</span>
       <h2>两阶段正交去身份与三维动作重演架构</h2>
-      <p class="lead">Stage 1 负责在保持姿态、光照与遮挡拓扑的前提下彻底切断源身份关联；Stage 2 在零源像素纹理介入下精准补偿解耦换脸损失的细微表情几何。</p>
+      <p class="lead">第一阶段在保持头部姿态、光照与遮挡关系的前提下切断原身份关联；第二阶段在不回流原图像素纹理的条件下恢复细微面部表情几何。</p>
     </div>
 
     <figure class="fig">
       <a class="zoom-trigger" href="static/figures/fig2_pipeline_glasses.webp" onclick="openLightbox(event, this.href)">
         <img src="static/figures/fig2_pipeline_glasses.webp" alt="OA-FAID Pipeline Architecture" loading="lazy">
       </a>
-      <figcaption><b>图 1 · OA-FAID 两阶段解耦匿名化与零纹理三维表情补偿总架构（点击图片可放大检视 300-DPI 原图）</b>。输入座舱图像经五点对齐后，在 Stage 1 通过圆锥正交投射与 SVD 表情去偏合成匿名身份向量，并结合 BiSeNet 19 类语义掩码实现眼镜框擦除与 Lab 光照原位融合；Stage 2 仅从已匿名图像提取三维体素外观体 <i>f</i><sub>anon</sub>，以校准后的三维表情位移驱动形变解码。</figcaption>
+      <figcaption><b>图 1 · OA-FAID 两阶段解耦匿名化与三维表情重演总架构</b>。输入图像经五点对齐后，第一阶段通过圆锥正交投射与表情去偏构造虚拟身份向量，并结合 BiSeNet 语义掩码完成眼镜擦除与 Lab 光照融合；第二阶段仅从已匿名图像提取三维体素外观特征 <i>f</i><sub>anon</sub>，由校准后的三维表情位移驱动形变解码。</figcaption>
     </figure>
 
     <figure class="fig">
       <a class="zoom-trigger" href="static/figures/fig1_real_teaser.webp" onclick="openLightbox(event, this.href)">
         <img src="static/figures/fig1_real_teaser.webp" alt="OA-FAID Real Experimental Teaser" loading="lazy">
       </a>
-      <figcaption><b>图 2 · 智能座舱多工况实测效果与 λ 隐私-效用连续调控帕累托表现</b>。对比高斯模糊、马赛克与扩散重绘，本方案在彻底阻断跨模型盲测认回的同时完整保留驾驶场景上下文与细粒度面部动作。</figcaption>
+      <figcaption><b>图 2 · 多工况定性对比与隐私强度参数 λ 连续调节效果</b>。与高斯模糊、像素马赛克及局部扩散重绘相比，本方法在阻断跨模型身份认回的同时保留了座舱场景上下文与眼口动作细节。</figcaption>
     </figure>
 
     <div class="stages">
@@ -346,21 +346,21 @@
           <div><h3>去偏正交虚拟身份与语义融合</h3><p class="stage-goal">Debiased Orthogonal Identity &amp; Semantic Compositing</p></div>
         </div>
         <ul class="steps">
-          <li><svg class="ic"><use href="#i-target"/></svg><span><b>圆锥正交排斥子空间。</b>在 512 维单位超球面上选择肤色匹配的虚拟原型，沿与原身份夹角 β = 0.90 rad 的方向投射，并通过 SVD 正交投影剥离原型夹带的幻觉微笑分量。</span></li>
-          <li><svg class="ic"><use href="#i-eye"/></svg><span><b>眼镜配饰强制脱敏。</b>利用 BiSeNet 显式提取类别 6（<code>eye_g</code> 眼镜框）并外扩融合掩码，用虚拟人眼周完整覆盖极具个人辨识度的黑框/金属框眼镜。</span></li>
-          <li><svg class="ic"><use href="#i-layers"/></svg><span><b>遮挡孔洞保护与光照协调。</b>保留脸前手指与托腮手掌区域不被换脸纹理污染，仅在纯皮肤区对齐 Lab 均值与方差以融入车内侧窗光影。</span></li>
+          <li><svg class="ic"><use href="#i-target"/></svg><span><b>圆锥正交排斥子空间。</b>在 512 维单位超球面上选择肤色匹配的虚拟原型，沿与原身份夹角 β = 0.90 rad 的方向投射，并通过正交投影剥离原型自带的微笑分量。</span></li>
+          <li><svg class="ic"><use href="#i-eye"/></svg><span><b>眼镜配饰语义擦除。</b>利用 BiSeNet 提取眼镜区域并外扩融合掩码，以虚拟身份眼周外观覆盖高辨识度镜框。</span></li>
+          <li><svg class="ic"><use href="#i-layers"/></svg><span><b>遮挡保护与光照协调。</b>将脸前手指与托腮手掌排除在换脸掩码之外，仅在纯皮肤区域对齐 Lab 色彩均值与方差以匹配车内侧光。</span></li>
         </ul>
       </div>
 
       <div class="card stage s2">
         <div class="stage-top-h">
           <div class="stage-num">2</div>
-          <div><h3>解剖骨相锁死自适应三维重演</h3><p class="stage-goal">Bone-Locked Adaptive 3D Expression Retargeting</p></div>
+          <div><h3>骨相锁定的自适应三维表情重演</h3><p class="stage-goal">Bone-Locked Adaptive 3D Expression Retargeting</p></div>
         </div>
         <ul class="steps">
-          <li><svg class="ic"><use href="#i-cube"/></svg><span><b>零源像素外观隔离。</b>三维体素外观特征 100% 提取自 Stage 1 已匿名图像，从物理链路上根除源图像素高频眉眼骨相回流导致的盲测重识别。</span></li>
-          <li><svg class="ic"><use href="#i-bolt"/></svg><span><b>解剖安全子空间掩码。</b>在 21×3 隐式关键点中严格锁死刚体颧骨锚点与横向眼距通道，仅开放纵向眼睑开合（AU5/7）、眉心聚拢（AU1/2/4）与口唇下颌通道（AU12/15/25/26）。</span></li>
-          <li><svg class="ic"><use href="#i-trend"/></svg><span><b>微表情死区唤醒与对比度保持。</b>校准网络 <i>g<sub>φ</sub></i> 对易被换脸瓶颈压平的微弱皱眉和悲伤垂嘴角赋予自适应增益，并禁止解码色温匹配压低张口明度对比度。</span></li>
+          <li><svg class="ic"><use href="#i-cube"/></svg><span><b>零源像素外观隔离。</b>三维体素外观特征完全提取自第一阶段已匿名人脸，从结构上阻断源图眉眼高频纹理回流。</span></li>
+          <li><svg class="ic"><use href="#i-bolt"/></svg><span><b>骨相锚点锁定。</b>在三维隐式关键点中固定颧骨轮廓与横向眼距通道，仅放开纵向眼睑开合、眉心聚拢与口唇下颌运动通道。</span></li>
+          <li><svg class="ic"><use href="#i-trend"/></svg><span><b>细微表情增益补偿。</b>针对换脸瓶颈易将轻度皱眉与垂嘴角平滑为中性脸的问题，对小幅动作区间施加自适应增益，并在解码后保持张口区域的明度对比度。</span></li>
         </ul>
       </div>
     </div>
@@ -368,8 +368,8 @@
     <div class="keep-rule">
       <div class="badge"><svg class="ic"><use href="#i-check"/></svg></div>
       <div>
-        <b>严格零数据泄露与单次前向评测协议 (Zero-Leakage &amp; Single-Pass Protocol)</b>
-        <span>校准网络与精修器仅在排除全部 1,028 个测试身份的 CelebA-HQ 隔离子集（335 训练 / 46 验证，0% 接触 Pins 与 FER-2013）上训练定参；所有测试集在模型冻结后仅执行一次前向推理，绝不在测试期使用任何身份或表情评测器挑选候选图。</span>
+        <b>数据集隔离与单次前向测试规范</b>
+        <span>校准网络仅在排除全部测试身份的 CelebA-HQ 隔离子集上完成训练与超参数固定，不接触 Pins 与 FER-2013 数据；测试阶段对每张输入图像仅执行一次前向生成，不使用下游评测器筛选候选结果。</span>
       </div>
     </div>
   </div>
@@ -379,9 +379,9 @@
 <section class="sec" id="results">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow"><svg class="ic"><use href="#i-podium"/></svg>Joint Evaluation · Three Modules</span>
-      <h2>三模块联合评测对比榜单</h2>
-      <p class="lead">模块一采用王嘉逸、何思远交付的官方冻结分类头（SHA-256 校验）；模块三表情评测统一采用五点相似对齐标准裁剪协议，在 Pins Fixed 105、Pins Fresh 105 与 CelebA-HQ 120 三套留出集上全面复核。</p>
+      <span class="eyebrow"><svg class="ic"><use href="#i-podium"/></svg>Experimental Results</span>
+      <h2>三模块联合评测结果</h2>
+      <p class="lead">在 Pins 105 人固定联测集、同 105 人未见换照集与 CelebA-HQ 千人底库上，统一采用五点相似对齐裁剪协议对身份认回率与表情一致率开展联合评估。</p>
     </div>
 
     <!-- Leaderboard Table -->
@@ -390,18 +390,18 @@
         <table class="lb">
           <thead>
             <tr>
-              <th>匿名化方案 (Pins 105 固定联测集)</th>
+              <th>匿名化方案 · Pins 105 固定集</th>
               <th class="num">人脸检出率 ↑</th>
-              <th class="num">模块一官方认回率 ↓</th>
-              <th class="num">SFace 独立盲测 ↓</th>
-              <th class="num">单模型 VGG-LF ↑</th>
+              <th class="num">模块一认回率 ↓</th>
+              <th class="num">SFace 盲测 ↓</th>
+              <th class="num">模块三 VGG-LF ↑</th>
               <th class="num">双流 FER-2013 ↑</th>
-              <th>五点对齐表情一致率 ↑</th>
+              <th>五点对齐 FER+ ↑</th>
             </tr>
           </thead>
           <tbody>
             <tr class="ours top">
-              <td class="m">OA-FAID v4 (本方案 · 完整两阶段)<svg class="ic crown"><use href="#i-crown"/></svg></td>
+              <td class="m">OA-FAID · 完整两阶段方案<svg class="ic crown"><use href="#i-crown"/></svg></td>
               <td class="num"><b>99.0%</b></td>
               <td class="num"><b>0.0%</b></td>
               <td class="num">1.9%</td>
@@ -410,7 +410,7 @@
               <td><div class="score"><span class="track"><span class="fill" style="width:96.2%"></span></span><b>96.2%</b></div></td>
             </tr>
             <tr class="ours s1-row">
-              <td class="m">OA-FAID Stage-1 (去偏正交快速版 · 无 3D)</td>
+              <td class="m">OA-FAID · 第一阶段无三维重演</td>
               <td class="num">99.0%</td>
               <td class="num"><b>0.0%</b></td>
               <td class="num"><b>1.0%</b></td>
@@ -419,7 +419,7 @@
               <td><div class="score"><span class="track"><span class="fill" style="width:88.6%"></span></span><b>88.6%</b></div></td>
             </tr>
             <tr>
-              <td class="m">固定单一虚拟身份换脸 (Fixed Virtual ID)</td>
+              <td class="m">固定单一虚拟身份换脸</td>
               <td class="num">99.0%</td>
               <td class="num">6.7%</td>
               <td class="num">17.1%</td>
@@ -428,7 +428,7 @@
               <td><div class="score"><span class="track"><span class="fill" style="width:93.3%"></span></span><b>93.3%</b></div></td>
             </tr>
             <tr>
-              <td class="m">扩散局部重绘 (SD 1.5 Inpainting)</td>
+              <td class="m">局部扩散重绘 · SD 1.5</td>
               <td class="num">100.0%</td>
               <td class="num">0.0%</td>
               <td class="num">1.0%</td>
@@ -437,7 +437,7 @@
               <td><div class="score"><span class="track"><span class="fill" style="width:84.8%"></span></span><b>84.8%</b></div></td>
             </tr>
             <tr>
-              <td class="m">自适应高斯模糊 (Gaussian Blur, σ = 0.12)</td>
+              <td class="m">自适应高斯模糊</td>
               <td class="num">54.3%</td>
               <td class="num">12.3%</td>
               <td class="num">5.7%</td>
@@ -446,7 +446,7 @@
               <td><div class="score"><span class="track"><span class="fill" style="width:35.2%"></span></span><b>35.2%</b></div></td>
             </tr>
             <tr>
-              <td class="m">像素马赛克 (Pixelation, 8×8)</td>
+              <td class="m">像素马赛克</td>
               <td class="num">39.0%</td>
               <td class="num">7.3%</td>
               <td class="num">0.0%</td>
@@ -457,42 +457,42 @@
           </tbody>
         </table>
       </div>
-      <div class="lb-note">注：模块一官方认回率按有效检出单人脸口径统计（端到端与双检出交集口径下本方案在 Pins Fixed 105 与 Fresh 105 上同样均为 0.0%）；原图在模块一官方模型上 Top-1 识别率为 100.0% (209/209)，在 SFace 盲测上为 97.1%。</div>
+      <div class="lb-note">注：测试原图在模块一身份模型上的有效单脸 Top-1 识别率为 100.0%，在 SFace 独立盲测模型上为 97.1%；模块一认回率在端到端、有效单脸与双检出交集三种统计口径下，本方案均为 0.0%。</div>
     </div>
 
     <!-- Dumbbell Chart: Stage 1 -> Stage 2 & Cross-Dataset Gains -->
     <div class="card rs-card">
       <div class="rs-top">
         <div class="legend">
-          <span class="key"><i></i>Stage-1 无三维重演（或单模型起点）</span>
-          <span class="key"><i class="s2"></i>完整 OA-FAID v4 与双流校准体系</span>
+          <span class="key"><i></i>无三维重演或单模型起点</span>
+          <span class="key"><i class="s2"></i>OA-FAID 完整方案</span>
         </div>
-        <div class="rs-total">全程保持官方模块一身份认回率 <b>0.0%</b></div>
+        <div class="rs-total">模块一身份认回率全程保持 <b>0.0%</b></div>
       </div>
 
       <div class="dumb">
         <div class="dumb-row">
-          <div class="dumb-name"><b>负向与稀有情绪保真率</b><small>愤怒 / 悲伤 / 恐惧 / 惊讶 (冻结 VGG-LF)</small></div>
+          <div class="dumb-name"><b>负向与稀有情绪一致率</b><small>愤怒、悲伤、恐惧与惊讶子集 · 模块三 VGG-LF</small></div>
           <div class="track2"><span class="seg" style="left:35.3%;width:41.2%"></span><span class="pt" style="left:35.3%"></span><span class="pt s2" style="left:76.5%"></span></div>
           <div class="dumb-v">35.3% → <b>76.5%</b></div>
         </div>
         <div class="dumb-row">
-          <div class="dumb-name"><b>模块三单模型 VGG-LF 一致率</b><small>队友交付冻结权重 (Pins Fixed 105)</small></div>
+          <div class="dumb-name"><b>模块三单模型表情一致率</b><small>Pins 105 固定联测集 · VGG-LocalFusion</small></div>
           <div class="track2"><span class="seg" style="left:72.4%;width:12.4%"></span><span class="pt" style="left:72.4%"></span><span class="pt s2" style="left:84.8%"></span></div>
           <div class="dumb-v">72.4% → <b>84.8%</b></div>
         </div>
         <div class="dumb-row">
-          <div class="dumb-name"><b>五点对齐 FER+ 一致率</b><small>统一五点相似对齐裁剪 (Pins Fixed 105)</small></div>
+          <div class="dumb-name"><b>五点对齐 FER+ 一致率</b><small>Pins 105 固定联测集 · 标准五点裁剪</small></div>
           <div class="track2"><span class="seg" style="left:88.6%;width:7.6%"></span><span class="pt" style="left:88.6%"></span><span class="pt s2" style="left:96.2%"></span></div>
           <div class="dumb-v">88.6% → <b>96.2%</b></div>
         </div>
         <div class="dumb-row">
-          <div class="dumb-name"><b>Pins Fresh 105 未见新照集</b><small>同 105 人全新换照泛化检验 (零调参)</small></div>
+          <div class="dumb-name"><b>Pins 未见换照集一致率</b><small>同 105 人全新留出照片 · 零调参迁移</small></div>
           <div class="track2"><span class="seg" style="left:71.4%;width:21.9%"></span><span class="pt" style="left:71.4%"></span><span class="pt s2" style="left:93.3%"></span></div>
           <div class="dumb-v">71.4% → <b>93.3%</b></div>
         </div>
         <div class="dumb-row">
-          <div class="dumb-name"><b>CelebA-HQ 120 跨域千人库</b><small>1,000 人登记库盲测 (FaceNet 认回 0.83%)</small></div>
+          <div class="dumb-name"><b>CelebA-HQ 跨域一致率</b><small>120 张测试图配对千人底库 · FaceNet 认回率 0.83%</small></div>
           <div class="track2"><span class="seg" style="left:79.2%;width:11.6%"></span><span class="pt" style="left:79.2%"></span><span class="pt s2" style="left:90.8%"></span></div>
           <div class="dumb-v">79.2% → <b>90.8%</b></div>
         </div>
@@ -502,15 +502,15 @@
     <div class="ins-grid">
       <div class="card ins">
         <div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div>
-        <div><b>彻底消除环内评测盲区</b><span>固定虚拟身份虽在特定特征下看似脱敏，但在独立盲测 SFace 上仍有 17.1% 被认回；圆锥正交排斥将跨架构盲测认回率压制至 0.0%–1.9%。</span></div>
+        <div><b>跨模型盲测隐私稳健性</b><span>固定单一虚拟身份在独立盲测 SFace 上仍有 17.1% 样本被认回原身份，圆锥正交排斥将该比例降至 1.0%–1.9%。</span></div>
       </div>
       <div class="card ins">
         <div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div>
-        <div><b>三维重演攻克负向微表情瓶颈</b><span>单纯换脸瓶颈极易将轻度皱眉与悲伤嘴角平滑为中性脸；自适应三维动作死区校准在不引入任何源图像素的前提下使负向情绪一致率跃升 41.2 个百分点。</span></div>
+        <div><b>三维重演改善负向微表情</b><span>解耦换脸瓶颈容易削弱皱眉与嘴角下撇幅度，引入三维关键点补偿后，负向情绪子集一致率由 35.3% 提升至 76.5%。</span></div>
       </div>
       <div class="card ins">
         <div class="badge"><svg class="ic"><use href="#i-globe"/></svg></div>
-        <div><b>跨数据集零调参稳健泛化</b><span>在完全未参与开发调参的 Pins 全新换照集与 CelebA-HQ 千人底库上，人脸检出率保持 100%，七类表情一致率稳定维持在 90.8%–93.3%。</span></div>
+        <div><b>跨数据集直接迁移表现</b><span>固定同一套模型参数直接测试 Pins 未见换照集与 CelebA-HQ 千人底库，人脸检出率保持 100%，七类表情一致率维持在 90.8%–93.3%。</span></div>
       </div>
     </div>
   </div>
@@ -521,27 +521,27 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow"><svg class="ic"><use href="#i-users"/></svg>Team &amp; Contributions</span>
-      <h2>第 14 组三模块协同分工</h2>
+      <h2>第 14 组团队分工</h2>
     </div>
 
     <div class="team-grid">
       <div class="card team-card">
         <span class="team-mod">Module 01 · Identity Recognition</span>
-        <h4>人脸身份识别基线与隐私审计</h4>
+        <h4>人脸身份识别与隐私评测</h4>
         <div class="team-members">王嘉逸 · 何思远</div>
-        <p>构建冻结 VGGFace2 FaceNet + 105 类线性分类头与训练集原型图库，完成 17,533 条数据去重审计与 SHA-256 权重锁定（2,626 测试集有效单脸准确率 98.84%）及三口径隐私评测协议。</p>
+        <p>基于冻结 VGGFace2 FaceNet 构建 105 类线性分类头与训练集原型图库，完成 17,533 张图像去重审计，在 2,626 张留出测试集上取得 98.84% 有效单脸准确率，并建立三口径隐私评估流程。</p>
       </div>
       <div class="card team-card">
         <span class="team-mod">Module 02 · Face Anonymization</span>
         <h4>解耦匿名化与三维表情重演</h4>
         <div class="team-members">王政鈞 · 程海峰</div>
-        <p>提出并实现 OA-FAID v4（表情去偏圆锥正交虚拟身份、BiSeNet 眼镜脱敏与抗遮挡融合、解剖安全自适应三维动作校准重演），完成多基线跨集盲测与三模块实时联调展示系统。</p>
+        <p>设计并实现去偏圆锥正交虚拟身份替换、BiSeNet 眼镜擦除与抗遮挡融合以及三维关键点表情重演算法，完成多基线跨集对照实验与三模块联合交互展示系统。</p>
       </div>
       <div class="card team-card">
         <span class="team-mod">Module 03 · Expression Recognition</span>
         <h4>七类表情模型选型与一致率评测</h4>
         <div class="team-members">汪昱恒 · 郭欣怡</div>
-        <p>在 FER-2013 上完成原版、SE 注意力与局部特征融合三套 VGGNet 训练选型与五点相似对齐 10-Crop 配对评测接口（<code>predict_pairs.py</code>），协同完成双流七类温度校准分析。</p>
+        <p>在 FER-2013 数据集上完成原版、SE 注意力与局部特征融合三套 VGGNet 训练选型，开发五点相似对齐 10-Crop 配对评测接口并协同完成跨模块表情一致率分析。</p>
       </div>
     </div>
 
@@ -664,7 +664,7 @@ function selectCase(cid, scrollToStudio = false) {
   predecodeCase(c);
   document.querySelectorAll('.case-avatar').forEach(b => b.classList.toggle('active', b.dataset.id === cid));
   const idx = allCases.findIndex(x => x.id === cid) + 1;
-  document.getElementById('activeCaseTitle').textContent = `${String(idx).padStart(2, '0')} · ${c.label} (${c.dataset} #${c.sample_id})`;
+  document.getElementById('activeCaseTitle').textContent = `${String(idx).padStart(2, '0')} · ${c.label} · ${c.dataset} #${c.sample_id}`;
   document.getElementById('activeCaseDesc').textContent = c.desc;
   renderCurrentState();
   if (scrollToStudio) {
@@ -701,7 +701,7 @@ function renderCurrentState() {
   document.getElementById('anonExpLabel').textContent = oLbl;
 
   // Module 1
-  document.getElementById('m1OrigName').textContent = c.src_identity;
+  document.getElementById('m1OrigName').textContent = String(c.src_identity || '').replace(/\s*\([^)]*\)/g, '');
   const isReId = Boolean(st.reid || lam <= 0.1);
   const anonEl = document.getElementById('m1AnonName');
   anonEl.textContent = isReId ? '仍关联原身份' : '原身份已阻断 ✓';
